@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Employee Directory built with React useState and event handling" />
+  <title>Employee Directory</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- React and Babel CDN: lets this JSX project run directly in a browser. -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const initialEmployees = [
+      { id: 1, name: "Aarav Sharma", role: "UI/UX Designer", department: "Design", email: "aarav@example.com" },
+      { id: 2, name: "Ananya Das", role: "Frontend Developer", department: "Engineering", email: "ananya@example.com" },
+      { id: 3, name: "Rohan Mukherjee", role: "HR Executive", department: "Human Resources", email: "rohan@example.com" },
+      { id: 4, name: "Ishita Roy", role: "Marketing Specialist", department: "Marketing", email: "ishita@example.com" },
+      { id: 5, name: "Kabir Sen", role: "Backend Developer", department: "Engineering", email: "kabir@example.com" },
+      { id: 6, name: "Meera Kapoor", role: "Graphic Designer", department: "Design", email: "meera@example.com" }
+    ];
+
+    function Header() {
+      return (
+        <header className="topbar">
+          <a className="brand" href="#">
+            <span className="brand-icon">E</span>
+            <span>Team<span className="brand-light">Space</span></span>
+          </a>
+          <span className="topbar-label">EMPLOYEE MANAGEMENT</span>
+        </header>
+      );
+    }
+
+    function EmployeeCard({ employee, onDelete }) {
+      const initials = employee.name.split(" ").map(part => part[0]).slice(0, 2).join("").toUpperCase();
+
+      return (
+        <article className="employee-card">
+          <div className="card-main">
+            <div className="avatar">{initials}</div>
+            <div className="employee-info">
+              <h3>{employee.name}</h3>
+              <p>{employee.role}</p>
+            </div>
+            <button
+              className="delete-button"
+              type="button"
+              onClick={() => onDelete(employee.id)}
+              aria-label={`Delete ${employee.name}`}
+              title="Delete employee"
+            >×</button>
+          </div>
+          <div className="card-details">
+            <span className="department-tag">{employee.department}</span>
+            <a href={`mailto:${employee.email}`} className="email">{employee.email}</a>
+          </div>
+        </article>
+      );
+    }
+
+    function App() {
+      // useState stores employees and the current search/filter/form values.
+      const [employees, setEmployees] = React.useState(initialEmployees);
+      const [searchTerm, setSearchTerm] = React.useState("");
+      const [selectedDepartment, setSelectedDepartment] = React.useState("All");
+      const [name, setName] = React.useState("");
+      const [role, setRole] = React.useState("");
+      const [department, setDepartment] = React.useState("Engineering");
+      const [email, setEmail] = React.useState("");
+      const [message, setMessage] = React.useState("");
+
+      const departments = ["All", "Engineering", "Design", "Marketing", "Human Resources"];
+
+      // Add employee: form submission is handled with an event.
+      function handleAddEmployee(event) {
+        event.preventDefault();
+
+        if (!name.trim() || !role.trim() || !email.trim()) {
+          setMessage("Please fill in all employee details.");
+          return;
+        }
+
+        const newEmployee = {
+          id: Date.now(),
+          name: name.trim(),
+          role: role.trim(),
+          department,
+          email: email.trim()
+        };
+
+        setEmployees(previousEmployees => [...previousEmployees, newEmployee]);
+        setName("");
+        setRole("");
+        setEmail("");
+        setDepartment("Engineering");
+        setMessage(`${newEmployee.name} has been added successfully.`);
+      }
+
+      // Delete employee: update the state without the selected employee.
+      function handleDeleteEmployee(id) {
+        const employeeToDelete = employees.find(employee => employee.id === id);
+        setEmployees(previousEmployees => previousEmployees.filter(employee => employee.id !== id));
+        if (employeeToDelete) setMessage(`${employeeToDelete.name} has been removed.`);
+      }
+
+      // Search and department filter are applied together.
+      const visibleEmployees = employees.filter(employee => {
+        const matchesSearch =
+          employee.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+          employee.role.toLowerCase().includes(searchTerm.toLowerCase()) ||
+          employee.email.toLowerCase().includes(searchTerm.toLowerCase());
+
+        const matchesDepartment =
+          selectedDepartment === "All" || employee.department === selectedDepartment;
+
+        return matchesSearch && matchesDepartment;
+      });
+
+      return (
+        <>
+          <Header />
+
+          <main className="page">
+            <section className="welcome">
+              <div>
+                <p className="eyebrow">PEOPLE DIRECTORY</p>
+                <h1>Employee Directory</h1>
+                <p className="welcome-text">Manage your team members in one simple place.</p>
+              </div>
+              <div className="total-card">
+                <span className="total-number">{employees.length}</span>
+                <span className="total-label">Total Employees</span>
+              </div>
+            </section>
+
+            <section className="add-section">
+              <div className="section-heading">
+                <div>
+                  <h2>Add a new employee</h2>
+                  <p>Enter the details below to add someone to your team.</p>
+                </div>
+                <span className="plus-icon">+</span>
+              </div>
+
+              <form className="employee-form" onSubmit={handleAddEmployee}>
+                <label>
+                  Full name
+                  <input value={name} onChange={event => setName(event.target.value)} placeholder="e.g. Sampriti Bhattacharya" />
+                </label>
+                <label>
+                  Job title
+                  <input value={role} onChange={event => setRole(event.target.value)} placeholder="e.g. Frontend Developer" />
+                </label>
+                <label>
+                  Department
+                  <select value={department} onChange={event => setDepartment(event.target.value)}>
+                    {departments.filter(item => item !== "All").map(item => <option key={item} value={item}>{item}</option>)}
+                  </select>
+                </label>
+                <label>
+                  Email address
+                  <input type="email" value={email} onChange={event => setEmail(event.target.value)} placeholder="name@example.com" />
+                </label>
+                <button className="add-button" type="submit">Add Employee <span>+</span></button>
+              </form>
+              {message && <p className="message" role="status">{message}</p>}
+            </section>
+
+            <section className="directory-section">
+              <div className="directory-heading">
+                <div>
+                  <h2>Our team</h2>
+                  <p>{visibleEmployees.length} employee{visibleEmployees.length === 1 ? "" : "s"} shown</p>
+                </div>
+                <div className="filters">
+                  <div className="search-wrap">
+                    <span>⌕</span>
+                    <input
+                      type="search"
+                      value={searchTerm}
+                      onChange={event => setSearchTerm(event.target.value)}
+                      placeholder="Search employees..."
+                      aria-label="Search employees"
+                    />
+                  </div>
+                  <select
+                    className="filter-select"
+                    value={selectedDepartment}
+                    onChange={event => setSelectedDepartment(event.target.value)}
+                    aria-label="Filter by department"
+                  >
+                    {departments.map(item => <option key={item} value={item}>{item === "All" ? "All Departments" : item}</option>)}
+                  </select>
+                </div>
+              </div>
+
+              {visibleEmployees.length > 0 ? (
+                <div className="employee-grid">
+                  {visibleEmployees.map(employee => (
+                    <EmployeeCard
+                      key={employee.id}
+                      employee={employee}
+                      onDelete={handleDeleteEmployee}
+                    />
+                  ))}
+                </div>
+              ) : (
+                <div className="empty-state">
+                  <div className="empty-icon">⌕</div>
+                  <h3>No employees found</h3>
+                  <p>Try another search term or choose a different department.</p>
+                </div>
+              )}
+            </section>
+          </main>
+
+          <footer className="footer">
+            <span>TeamSpace · Employee Directory</span>
+            <span>Built with React useState &amp; Events</span>
+          </footer>
+        </>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+  </script>
+</body>
+</html>
