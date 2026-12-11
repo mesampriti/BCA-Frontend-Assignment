@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Student Information Management Portal built with React props" />
+  <title>Student Information Portal</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    // Student data is passed from App to StudentList and then to StudentCard using props.
+    const students = [
+      {
+        name: "Sampriti Bhattacharya",
+        rollNumber: "2440",
+        department: "Bachelor of Computer Application",
+        semester: "7th Semester",
+        cgpa: "8.42",
+        photo: "https://i.pravatar.cc/300?img=47"
+      },
+      {
+        name: "Ankush Taparia",
+        rollNumber: "1290",
+        department: "Computer Science",
+        semester: "7th Semester",
+        cgpa: "9.12",
+        photo: "https://i.pravatar.cc/300?img=12"
+      },
+      {
+        name: "Sulekha Banerjee",
+        rollNumber: "2332",
+        department: "Information Technology",
+        semester: "5th Semester",
+        cgpa: "9.10",
+        photo: "https://i.pravatar.cc/300?img=44"
+      },
+      {
+        name: "Utpal Bhatt",
+        rollNumber: "1803",
+        department: "Computer Application",
+        semester: "3rd Semester",
+        cgpa: "8.20",
+        photo: "https://i.pravatar.cc/300?img=15"
+      }
+    ];
+
+    function Header({ title, subtitle }) {
+      return (
+        <header className="header">
+          <div className="header-inner">
+            <div className="logo-mark">S</div>
+            <div>
+              <h1>{title}</h1>
+              <p>{subtitle}</p>
+            </div>
+            <span className="header-tag">REACT PROJECT</span>
+          </div>
+        </header>
+      );
+    }
+
+    // Reusable card component. Student details arrive through props.
+    function StudentCard({ student }) {
+      return (
+        <article className="student-card">
+          <div className="card-top">
+            <img
+              className="student-photo"
+              src={student.photo}
+              alt={`Photo of ${student.name}`}
+              onError={(event) => {
+                event.currentTarget.src = "https://placehold.co/120x120/eaf0ff/355fae?text=Student";
+              }}
+            />
+            <div className="student-heading">
+              <span className="student-label">STUDENT PROFILE</span>
+              <h2>{student.name}</h2>
+              <p className="roll">Roll No: {student.rollNumber}</p>
+            </div>
+          </div>
+          <div className="details">
+            <div className="detail-row">
+              <span>Department</span>
+              <strong>{student.department}</strong>
+            </div>
+            <div className="detail-row">
+              <span>Semester</span>
+              <strong>{student.semester}</strong>
+            </div>
+            <div className="cgpa-row">
+              <span>Current CGPA</span>
+              <strong>{student.cgpa}</strong>
+            </div>
+          </div>
+        </article>
+      );
+    }
+
+    // StudentList receives the complete student array through props.
+    function StudentList({ students }) {
+      return (
+        <section className="student-grid" aria-label="Student list">
+          {students.map((student) => (
+            <StudentCard key={student.rollNumber + student.name} student={student} />
+          ))}
+        </section>
+      );
+    }
+
+    function Footer({ totalStudents }) {
+      return (
+        <footer className="footer">
+          <p>Student Information Management Portal</p>
+          <span>Total student records: {totalStudents}</span>
+        </footer>
+      );
+    }
+
+    function App() {
+      return (
+        <>
+          <Header
+            title="Student Information Portal"
+            subtitle="A simple student record dashboard"
+          />
+          <main className="main-content">
+            <div className="intro">
+              <div>
+                <p className="eyebrow">STUDENT DIRECTORY</p>
+                <h2>Our Students</h2>
+                <p>View student profiles, academic details and performance at a glance.</p>
+              </div>
+              <div className="count-box">
+                <strong>{students.length}</strong>
+                <span>Students</span>
+              </div>
+            </div>
+            <StudentList students={students} />
+          </main>
+          <Footer totalStudents={students.length} />
+        </>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+  </script>
+</body>
+</html>
