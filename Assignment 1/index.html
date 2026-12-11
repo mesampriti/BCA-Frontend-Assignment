@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My Personal Portfolio</title>
+  <meta name="description" content="Sampriti Bhattacharya's personal portfolio" />
+  <title>Sampriti Bhattacharya | Portfolio</title>
   <link rel="stylesheet" href="style.css" />
 
-  <!-- React libraries -->
+  <!-- React and ReactDOM -->
   <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
   <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
-  <!-- Babel lets the browser understand JSX -->
+  <!-- Babel enables JSX directly in this HTML file -->
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
 </head>
 <body>
@@ -20,11 +21,12 @@
       return (
         <header className="site-header">
           <nav className="navbar">
-            <a className="brand" href="#home">My<span>Portfolio.</span></a>
+            <a className="brand" href="#home">Sampriti<span>.</span></a>
             <div className="nav-links">
               <a href="#home">Home</a>
               <a href="#about">About</a>
               <a href="#education">Education</a>
+              <a href="#experience">Experience</a>
               <a href="#skills">Skills</a>
               <a href="#contact">Contact</a>
             </div>
@@ -38,17 +40,20 @@
         <section className="hero section" id="home">
           <div className="hero-content">
             <div className="hero-copy">
-              <p className="eyebrow">HELLO, WELCOME TO MY PORTFOLIO</p>
-              <h1>Hi, I'm <span>Your Name</span></h1>
-              <h2>Aspiring Frontend Developer</h2>
+              <p className="eyebrow">BCA STUDENT · ASPIRING SOFTWARE DEVELOPER</p>
+              <h1>Hello, I'm <span>Sampriti Bhattacharya</span></h1>
+              <h2>Learning, building and growing through technology.</h2>
               <p className="hero-description">
-                I am a student who enjoys learning new technologies and creating
-                simple, useful and user-friendly web experiences.
+                I am a Bachelor of Computer Applications student interested in
+                programming and web development. I enjoy learning new technologies
+                and applying my skills to practical projects.
               </p>
               <a className="primary-button" href="#contact">Get in touch</a>
             </div>
-            <div className="hero-art" aria-label="Decorative profile initials">
-              <div className="avatar-circle">YN</div>
+            <div className="hero-art" aria-label="Sampriti's initials">
+              <div className="avatar-circle">SB</div>
+              <span className="decor decor-one"></span>
+              <span className="decor decor-two"></span>
             </div>
           </div>
         </section>
@@ -59,31 +64,38 @@
       return (
         <section className="section" id="about">
           <div className="narrow">
-            <p className="eyebrow">GET TO KNOW ME</p>
+            <p className="eyebrow">A LITTLE ABOUT ME</p>
             <h2 className="section-title">About Me</h2>
             <p className="section-text">
-              I am currently pursuing a Bachelor of Computer Applications (BCA).
-              I am interested in web development and enjoy exploring how websites
-              are designed and built. I believe in learning through practice,
-              improving my skills and taking on new challenges.
+              I am pursuing a Bachelor of Computer Applications at Techno India
+              University. I am an aspiring software developer with an interest in
+              programming, web development and problem-solving. I am a quick learner
+              who enjoys exploring new tools, developing practical skills and
+              contributing to meaningful projects.
             </p>
           </div>
         </section>
       );
     }
 
-    const educationDetails = [
+    const education = [
       {
-        course: "Bachelor of Computer Applications (BCA)",
-        institute: "Your University Name",
-        period: "2023 – Present",
-        detail: "Currently pursuing undergraduate studies."
+        course: "Bachelor of Computer Applications",
+        institute: "Techno India University",
+        period: "2023 – 2027",
+        result: "CGPA: 8.42"
       },
       {
-        course: "Higher Secondary Education",
-        institute: "Your School Name",
-        period: "2021 – 2023",
-        detail: "Completed higher secondary education."
+        course: "Senior Secondary",
+        institute: "Nava Nalanda High School",
+        period: "2022 – 2023",
+        result: "86.8%"
+      },
+      {
+        course: "Secondary",
+        institute: "The Heritage School",
+        period: "2020 – 2021",
+        result: "80.2%"
       }
     ];
 
@@ -94,12 +106,12 @@
             <p className="eyebrow">MY ACADEMIC JOURNEY</p>
             <h2 className="section-title">Education</h2>
             <div className="education-grid">
-              {educationDetails.map((item) => (
-                <article className="info-card" key={item.course}>
+              {education.map((item) => (
+                <article className="info-card" key={item.institute}>
                   <span className="card-period">{item.period}</span>
                   <h3>{item.course}</h3>
                   <p className="institute">{item.institute}</p>
-                  <p>{item.detail}</p>
+                  <p>{item.result}</p>
                 </article>
               ))}
             </div>
@@ -108,19 +120,90 @@
       );
     }
 
-    const skills = ["HTML", "CSS", "JavaScript", "React", "Responsive Design", "Problem Solving"];
+    function Experience() {
+      return (
+        <section className="section" id="experience">
+          <div>
+            <p className="eyebrow">WHAT I'VE WORKED ON</p>
+            <h2 className="section-title">Experience & Projects</h2>
+            <div className="experience-list">
+              <article className="info-card">
+                <span className="card-period">Virtual Internship</span>
+                <h3>Android Developer Virtual Internship – AICTE</h3>
+                <p>Completed a virtual internship focused on Android application development.</p>
+              </article>
+              <article className="info-card">
+                <span className="card-period">Academic Project</span>
+                <h3>EcoRecycle – Digital Platform for Recyclable Waste Management</h3>
+                <p className="institute">Technologies: HTML, CSS, JavaScript, Node.js, Express.js, PostgreSQL</p>
+                <ul>
+                  <li>Developed a full-stack web platform connecting waste sellers with recycling industries.</li>
+                  <li>Implemented user authentication, material listing, price estimation and pickup requests.</li>
+                  <li>Built RESTful APIs using Node.js and Express.js and managed data using PostgreSQL.</li>
+                  <li>Designed a responsive user interface using HTML, CSS and JavaScript.</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    const skills = [
+      "C", "C++", "Python", "HTML", "CSS", "JavaScript",
+      "Data Structures", "Algorithms", "Problem Solving", "Git (Basic)", "VS Code"
+    ];
 
     function Skills() {
       return (
-        <section className="section" id="skills">
+        <section className="section section-tint" id="skills">
           <div>
-            <p className="eyebrow">WHAT I AM LEARNING</p>
-            <h2 className="section-title">My Skills</h2>
-            <p className="section-text">
-              These are some of the technologies and skills I am developing.
-            </p>
-            <div className="skills-list">
-              {skills.map((skill) => <span className="skill-pill" key={skill}>{skill}</span>)}
+            <p className="eyebrow">TOOLS & TECHNOLOGIES</p>
+            <h2 className="section-title">Skills</h2>
+            <div className="skill-groups">
+              <div>
+                <h3>Programming & Web Development</h3>
+                <div className="skills-list">
+                  {skills.slice(0, 6).map((skill) => <span className="skill-pill" key={skill}>{skill}</span>)}
+                </div>
+              </div>
+              <div>
+                <h3>Core Concepts & Tools</h3>
+                <div className="skills-list">
+                  {skills.slice(6).map((skill) => <span className="skill-pill" key={skill}>{skill}</span>)}
+                </div>
+              </div>
+              <div>
+                <h3>Soft Skills</h3>
+                <div className="skills-list">
+                  {["Quick Learner", "Communication", "Leadership", "Problem Solving"].map((skill) => (
+                    <span className="skill-pill" key={skill}>{skill}</span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    function Activities() {
+      return (
+        <section className="section">
+          <div className="narrow">
+            <p className="eyebrow">CONTINUOUS LEARNING</p>
+            <h2 className="section-title">Courses & Activities</h2>
+            <article className="info-card">
+              <h3>Introduction to Front End Development</h3>
+              <p className="institute">Simplilearn</p>
+              <p>Completed an introductory course in front-end development.</p>
+            </article>
+            <h3 className="language-heading">Languages Known</h3>
+            <div className="language-list">
+              <span>English – Advanced</span>
+              <span>Bengali – Native</span>
+              <span>Hindi – Intermediate</span>
+              <span>French – Beginner</span>
             </div>
           </div>
         </section>
@@ -134,15 +217,15 @@
             <p className="eyebrow">LET'S CONNECT</p>
             <h2 className="section-title">Contact Me</h2>
             <p className="section-text">
-              Feel free to reach out for academic discussions, collaboration or
-              opportunities to learn and grow.
+              Feel free to connect with me for academic discussions,
+              collaborations and learning opportunities.
             </p>
             <div className="contact-details">
-              <p><strong>Email:</strong> yourname@example.com</p>
-              <p><strong>Location:</strong> West Bengal, India</p>
-              <p><strong>GitHub:</strong> github.com/yourusername</p>
+              <p><strong>Email:</strong> <a href="mailto:mesampriti17@gmail.com">mesampriti17@gmail.com</a></p>
+              <p><strong>Location:</strong> Tarapith, West Bengal, India</p>
+              <p><strong>GitHub:</strong> <a href="https://github.com/mesampriti" target="_blank" rel="noreferrer">github.com/mesampriti</a></p>
             </div>
-            <a className="primary-button" href="mailto:yourname@example.com">Send an Email</a>
+            <a className="primary-button" href="mailto:mesampriti17@gmail.com">Send an Email</a>
           </div>
         </section>
       );
@@ -152,7 +235,7 @@
       return (
         <footer className="footer">
           <div className="footer-inner">
-            <p>© {new Date().getFullYear()} Your Name. All rights reserved.</p>
+            <p>© {new Date().getFullYear()} Sampriti Bhattacharya. All rights reserved.</p>
             <a href="#home">Back to top ↑</a>
           </div>
         </footer>
@@ -167,7 +250,9 @@
             <Hero />
             <About />
             <Education />
+            <Experience />
             <Skills />
+            <Activities />
             <Contact />
           </main>
           <Footer />
