@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Personal Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- React libraries -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <!-- Babel lets the browser understand JSX -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    function Navbar() {
+      return (
+        <header className="site-header">
+          <nav className="navbar">
+            <a className="brand" href="#home">My<span>Portfolio.</span></a>
+            <div className="nav-links">
+              <a href="#home">Home</a>
+              <a href="#about">About</a>
+              <a href="#education">Education</a>
+              <a href="#skills">Skills</a>
+              <a href="#contact">Contact</a>
+            </div>
+          </nav>
+        </header>
+      );
+    }
+
+    function Hero() {
+      return (
+        <section className="hero section" id="home">
+          <div className="hero-content">
+            <div className="hero-copy">
+              <p className="eyebrow">HELLO, WELCOME TO MY PORTFOLIO</p>
+              <h1>Hi, I'm <span>Your Name</span></h1>
+              <h2>Aspiring Frontend Developer</h2>
+              <p className="hero-description">
+                I am a student who enjoys learning new technologies and creating
+                simple, useful and user-friendly web experiences.
+              </p>
+              <a className="primary-button" href="#contact">Get in touch</a>
+            </div>
+            <div className="hero-art" aria-label="Decorative profile initials">
+              <div className="avatar-circle">YN</div>
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    function About() {
+      return (
+        <section className="section" id="about">
+          <div className="narrow">
+            <p className="eyebrow">GET TO KNOW ME</p>
+            <h2 className="section-title">About Me</h2>
+            <p className="section-text">
+              I am currently pursuing a Bachelor of Computer Applications (BCA).
+              I am interested in web development and enjoy exploring how websites
+              are designed and built. I believe in learning through practice,
+              improving my skills and taking on new challenges.
+            </p>
+          </div>
+        </section>
+      );
+    }
+
+    const educationDetails = [
+      {
+        course: "Bachelor of Computer Applications (BCA)",
+        institute: "Your University Name",
+        period: "2023 – Present",
+        detail: "Currently pursuing undergraduate studies."
+      },
+      {
+        course: "Higher Secondary Education",
+        institute: "Your School Name",
+        period: "2021 – 2023",
+        detail: "Completed higher secondary education."
+      }
+    ];
+
+    function Education() {
+      return (
+        <section className="section section-tint" id="education">
+          <div>
+            <p className="eyebrow">MY ACADEMIC JOURNEY</p>
+            <h2 className="section-title">Education</h2>
+            <div className="education-grid">
+              {educationDetails.map((item) => (
+                <article className="info-card" key={item.course}>
+                  <span className="card-period">{item.period}</span>
+                  <h3>{item.course}</h3>
+                  <p className="institute">{item.institute}</p>
+                  <p>{item.detail}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    const skills = ["HTML", "CSS", "JavaScript", "React", "Responsive Design", "Problem Solving"];
+
+    function Skills() {
+      return (
+        <section className="section" id="skills">
+          <div>
+            <p className="eyebrow">WHAT I AM LEARNING</p>
+            <h2 className="section-title">My Skills</h2>
+            <p className="section-text">
+              These are some of the technologies and skills I am developing.
+            </p>
+            <div className="skills-list">
+              {skills.map((skill) => <span className="skill-pill" key={skill}>{skill}</span>)}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    function Contact() {
+      return (
+        <section className="section section-tint" id="contact">
+          <div className="narrow contact-content">
+            <p className="eyebrow">LET'S CONNECT</p>
+            <h2 className="section-title">Contact Me</h2>
+            <p className="section-text">
+              Feel free to reach out for academic discussions, collaboration or
+              opportunities to learn and grow.
+            </p>
+            <div className="contact-details">
+              <p><strong>Email:</strong> yourname@example.com</p>
+              <p><strong>Location:</strong> West Bengal, India</p>
+              <p><strong>GitHub:</strong> github.com/yourusername</p>
+            </div>
+            <a className="primary-button" href="mailto:yourname@example.com">Send an Email</a>
+          </div>
+        </section>
+      );
+    }
+
+    function Footer() {
+      return (
+        <footer className="footer">
+          <div className="footer-inner">
+            <p>© {new Date().getFullYear()} Your Name. All rights reserved.</p>
+            <a href="#home">Back to top ↑</a>
+          </div>
+        </footer>
+      );
+    }
+
+    function App() {
+      return (
+        <>
+          <Navbar />
+          <main>
+            <Hero />
+            <About />
+            <Education />
+            <Skills />
+            <Contact />
+          </main>
+          <Footer />
+        </>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+  </script>
+</body>
+</html>
