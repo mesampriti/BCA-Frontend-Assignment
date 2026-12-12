@@ -13,7 +13,7 @@
 <body>
   <div id="root"></div>
   <script type="text/babel">
-    const {BrowserRouter, Routes, Route, Link, useNavigate, useParams, Outlet, Navigate} = ReactRouterDOM;
+    const {HashRouter, Routes, Route, Link, useNavigate, useParams, Outlet, Navigate} = ReactRouterDOM;
 
     function Shell() {
       const [active, setActive] = React.useState("college");
@@ -125,7 +125,7 @@
     function TaskDetails(){const {taskId}=useParams();const {items,setItems}=React.useContext(TaskContext);const t=items.find(x=>String(x.id)===taskId);if(!t)return <NotFound/>;return <section className="panel inner-panel"><span className="tag">TASK DETAILS</span><h2>{t.title}</h2><p>{t.details}</p><p>Status: <b>{t.done?"Completed":"Pending"}</b></p><button className="btn" onClick={()=>setItems(x=>x.map(y=>y.id===t.id?{...y,done:!y.done}:y))}>{t.done?"Mark Pending":"Mark Completed"}</button><p><Link to="/tasks/list">← Back to Tasks</Link></p></section>}
     function CompletedTasks(){const {items}=React.useContext(TaskContext);const done=items.filter(x=>x.done);return <div><span className="tag">FINISHED</span><h2>Completed Tasks</h2>{done.length?<div className="task-list">{done.map(t=><div className="task-row" key={t.id}>✓ <Link to={"/tasks/details/"+t.id}>{t.title}</Link><span className="status complete">Completed</span></div>)}</div>:<p>No completed tasks yet.</p>}</div>}
 
-    function App(){return <BrowserRouter basename="/BCA-Frontend-Assignment/Assignment%207"><Shell/></BrowserRouter>}
+    function App(){return <HashRouter><Shell/></HashRouter>}
     ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
   </script>
 </body>
