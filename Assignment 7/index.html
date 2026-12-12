@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>React Assignment 7 | Routing Applications</title>
+  <link rel="stylesheet" href="style.css" />
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-router-dom@6/umd/react-router-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="text/babel">
+    const {BrowserRouter, Routes, Route, Link, useNavigate, useParams, Outlet, Navigate} = ReactRouterDOM;
+
+    function Shell() {
+      const [active, setActive] = React.useState("college");
+      const projects = [
+        ["college","College Website"],["shop","E-Commerce"],["exam","Exam Portal"],["tasks","Task Manager"]
+      ];
+      return <div className="app-shell">
+        <header className="topbar">
+          <div><div className="eyebrow">FRONTEND DEVELOPMENT LAB · REACT JS</div><h1>Assignment 7</h1><p>React Router · Routes · Navigation</p></div>
+          <div className="student-mark">TIU <span>ACADEMIC PROJECT</span></div>
+        </header>
+        <nav className="project-nav">
+          {projects.map(([id,label])=><Link key={id} onClick={()=>setActive(id)} className={active===id?"selected":""} to={"/"+id}>{label}</Link>)}
+        </nav>
+        <main className="main-content">
+          <Routes>
+            <Route path="/" element={<Navigate to="/college" replace/>}/>
+            <Route path="/college/*" element={<College/>}/>
+            <Route path="/shop/*" element={<Shop/>}/>
+            <Route path="/exam/*" element={<Exam/>}/>
+            <Route path="/tasks/*" element={<Tasks/>}/>
+            <Route path="*" element={<NotFound/>}/>
+          </Routes>
+        </main>
+        <footer>Laboratory Assignment 7 <span>•</span> Built with React and React Router</footer>
+      </div>
+    }
+
+    function NotFound(){return <section className="panel center"><div className="big-number">404</div><h2>Page not found</h2><p>The page you are looking for does not exist.</p><Link className="btn" to="/college">Go to Home</Link></section>}
+    function SectionHead({tag,title,desc}){return <div className="section-head"><span className="tag">{tag}</span><h2>{title}</h2><p>{desc}</p></div>}
+    function College(){
+      return <div>
+        <SectionHead tag="PROJECT 01" title="College Website Navigation" desc="A sample college website with five pages and client-side navigation."/>
+        <nav className="subnav">{[[".","Home"],["about","About Us"],["courses","Courses"],["admissions","Admissions"],["contact","Contact"]].map(([p,n])=><Link key={n} to={p}>{n}</Link>)}</nav>
+        <Routes>
+          <Route index element={<CollegePage title="Welcome to Techno India University" kicker="LEARN · INNOVATE · LEAD"><p>Explore a learning environment that encourages curiosity, creativity and practical knowledge. Our college website brings academic information and student services together in one place.</p><div className="feature-grid"><Feature icon="🎓" title="Quality Learning" text="Build strong foundations through engaging academic programmes."/><Feature icon="💡" title="Innovation" text="Turn ideas into practical projects and solutions."/><Feature icon="🌱" title="Student Growth" text="Develop skills for a confident future."/></div></CollegePage>}/>
+          <Route path="about" element={<CollegePage title="About Us" kicker="OUR INSTITUTION"><p>Techno India University is presented here as a sample academic institution website. This page introduces the institution, its learning environment and its focus on student development.</p><Info title="Our vision" text="To encourage knowledge, innovation, integrity and lifelong learning."/><Info title="Our mission" text="To provide a supportive environment where students can develop academic and professional skills."/></CollegePage>}/>
+          <Route path="courses" element={<CollegePage title="Courses" kicker="ACADEMIC PROGRAMMES"><p>Explore some sample programmes offered by the college.</p><div className="course-list">{["Bachelor of Computer Applications (BCA)","Bachelor of Technology (B.Tech)","Master of Computer Applications (MCA)","Master of Business Administration (MBA)"].map((x,i)=><div className="course-row" key={x}><span>0{i+1}</span><b>{x}</b><span className="pill">Programme</span></div>)}</div></CollegePage>}/>
+          <Route path="admissions" element={<CollegePage title="Admissions" kicker="START YOUR JOURNEY"><p>Interested students can follow these simple steps to begin the admission process.</p><ol className="steps"><li>Explore the available courses.</li><li>Check the eligibility criteria for your chosen programme.</li><li>Prepare the required academic documents.</li><li>Contact the admission office for application guidance.</li></ol><Link className="btn" to="../contact">Contact Admissions</Link></CollegePage>}/>
+          <Route path="contact" element={<CollegePage title="Contact Us" kicker="WE WOULD LOVE TO HEAR FROM YOU"><p>Use the sample contact form below to send an enquiry.</p><ContactForm/></CollegePage>}/>
+          <Route path="*" element={<NotFound/>}/>
+        </Routes>
+      </div>
+    }
+    function CollegePage({title,kicker,children}){return <section className="panel"><span className="tag">{kicker}</span><h2 className="page-title">{title}</h2>{children}</section>}
+    function Feature({icon,title,text}){return <div className="feature"><div className="feature-icon">{icon}</div><h3>{title}</h3><p>{text}</p></div>}
+    function Info({title,text}){return <div className="info-card"><h3>{title}</h3><p>{text}</p></div>}
+    function ContactForm(){const [sent,setSent]=React.useState(false);return <form className="form-card" onSubmit={e=>{e.preventDefault();setSent(true)}}><label>Your name<input required placeholder="Enter your name"/></label><label>Email address<input required type="email" placeholder="name@example.com"/></label><label>Message<textarea required rows="3" placeholder="Write your enquiry"/></label><button className="btn">Send Enquiry</button>{sent&&<p className="success">Thank you! Your sample enquiry has been submitted.</p>}</form>}
+
+    const products=[
+      {id:1,name:"Wireless Headphones",price:1499,emoji:"🎧",desc:"Comfortable headphones for music, classes and calls."},
+      {id:2,name:"Smart Watch",price:2199,emoji:"⌚",desc:"A stylish watch for everyday activity tracking."},
+      {id:3,name:"Backpack",price:999,emoji:"🎒",desc:"A practical backpack for college and travel."},
+      {id:4,name:"Desk Lamp",price:799,emoji:"💡",desc:"A compact lamp for your study desk."},
+      {id:5,name:"Bluetooth Speaker",price:1299,emoji:"🔊",desc:"Portable sound for your favourite playlists."},
+      {id:6,name:"Water Bottle",price:399,emoji:"🥤",desc:"A reusable bottle for everyday hydration."},
+      {id:7,name:"Mechanical Keyboard",price:1899,emoji:"⌨️",desc:"A responsive keyboard for work and study."},
+      {id:8,name:"Wireless Mouse",price:599,emoji:"🖱️",desc:"An easy-to-use mouse for your laptop."}
+    ];
+    function Shop(){
+      const [cart,setCart]=React.useState({});
+      const add=id=>setCart(c=>({...c,[id]:(c[id]||0)+1}));
+      const count=Object.values(cart).reduce((a,b)=>a+b,0);
+      return <ShopContext.Provider value={{cart,setCart,add,count}}>
+        <SectionHead tag="PROJECT 02" title="E-Commerce Website Routing" desc="Browse eight products, view dynamic product details, and continue to checkout without a full page reload."/>
+        <div className="shopbar"><span>Simple Store <small>Everyday essentials</small></span><Link className="cart-link" to="/shop/cart">🛒 Cart <b>{count}</b></Link></div>
+        <Routes>
+          <Route index element={<ShopHome/>}/>
+          <Route path="products" element={<ProductList/>}/>
+          <Route path="products/:productId" element={<ProductDetails/>}/>
+          <Route path="cart" element={<CartPage/>}/>
+          <Route path="checkout" element={<Checkout/>}/>
+          <Route path="*" element={<NotFound/>}/>
+        </Routes>
+      </ShopContext.Provider>
+    }
+    const ShopContext=React.createContext(null);
+    function ShopHome(){return <section className="panel shop-hero"><div><span className="tag">WELCOME TO THE STORE</span><h2>Find your everyday favourites.</h2><p>Discover useful essentials for study, work and daily life.</p><Link className="btn" to="products">Explore Products</Link></div><div className="hero-art">🛍️</div></section>}
+    function ProductList(){const {add}=React.useContext(ShopContext);return <div className="product-grid">{products.map(p=><article className="product-card" key={p.id}><div className="product-art">{p.emoji}</div><div className="product-body"><h3>{p.name}</h3><p>{p.desc}</p><div className="product-bottom"><b>₹{p.price.toLocaleString("en-IN")}</b><Link to={"/shop/products/"+p.id}>Details ↗</Link></div><button className="btn secondary full" onClick={()=>add(p.id)}>Add to Cart</button></div></article>)}</div>}
+    function ProductDetails(){const {productId}=useParams();const p=products.find(x=>x.id===Number(productId));const {add}=React.useContext(ShopContext);if(!p)return <NotFound/>;return <section className="panel detail-layout"><div className="detail-art">{p.emoji}</div><div><span className="tag">PRODUCT DETAILS</span><h2>{p.name}</h2><p>{p.desc}</p><h3 className="price">₹{p.price.toLocaleString("en-IN")}</h3><button className="btn" onClick={()=>add(p.id)}>Add to Cart</button><p><Link to="/shop/products">← Back to Products</Link></p></div></section>}
+    function CartPage(){const {cart,setCart}=React.useContext(ShopContext);const items=products.filter(p=>cart[p.id]);const total=items.reduce((s,p)=>s+p.price*cart[p.id],0);return <section className="panel"><SectionHead tag="YOUR BASKET" title="Shopping Cart" desc="Your cart is maintained while you navigate between store pages."/>{!items.length?<p>Your cart is empty. <Link to="/shop/products">Browse products</Link>.</p>:<><div className="cart-list">{items.map(p=><div className="cart-row" key={p.id}><span className="cart-emoji">{p.emoji}</span><div className="cart-name"><b>{p.name}</b><small>₹{p.price.toLocaleString("en-IN")} each</small></div><div className="quantity"><button onClick={()=>setCart(c=>({...c,[p.id]:Math.max(0,(c[p.id]||0)-1)}))}>−</button><b>{cart[p.id]}</b><button onClick={()=>setCart(c=>({...c,[p.id]:(c[p.id]||0)+1}))}>+</button></div><b>₹{(p.price*cart[p.id]).toLocaleString("en-IN")}</b></div>)}</div><div className="total-line"><b>Total</b><strong>₹{total.toLocaleString("en-IN")}</strong></div><button className="btn" onClick={()=>setCart({})}>Clear Cart</button> <Link className="btn" to="/shop/checkout">Proceed to Checkout</Link></>}</section>}
+    function Checkout(){const {cart,count,setCart}=React.useContext(ShopContext);const nav=useNavigate();const total=products.reduce((s,p)=>s+p.price*(cart[p.id]||0),0);const [done,setDone]=React.useState(false);return <section className="panel"><span className="tag">SECURE CHECKOUT</span><h2 className="page-title">Checkout</h2>{done?<div className="success large">Order placed successfully! Thank you for shopping.<p><button className="btn" onClick={()=>{setCart({});nav("/shop/products")}}>Continue Shopping</button></p></div>:<><p>Items in cart: <b>{count}</b></p><h3>Order total: ₹{total.toLocaleString("en-IN")}</h3><form className="form-card" onSubmit={e=>{e.preventDefault();setDone(true)}}><label>Full name<input required placeholder="Your name"/></label><label>Delivery address<textarea required rows="3" placeholder="Enter your address"/></label><label>Phone number<input required type="tel" placeholder="Phone number"/></label><button className="btn" disabled={!count}>Place Order</button></form></>}</section>}
+
+    function Exam(){const [logged,setLogged]=React.useState(false);const [completed,setCompleted]=React.useState({});return <ExamContext.Provider value={{logged,setLogged,completed,setCompleted}}><SectionHead tag="PROJECT 03" title="Online Examination Portal" desc="A mock examination portal with login protection, nested dashboard routes, MCQs and score calculation."/><Routes><Route path="login" element={<ExamLogin/>}/><Route path="*" element={logged?<ExamProtected/>:<Navigate to="/exam/login" replace/>}/></Routes></ExamContext.Provider>}
+    const ExamContext=React.createContext(null);
+    function ExamLogin(){const {setLogged}=React.useContext(ExamContext);const nav=useNavigate();const [name,setName]=React.useState("");return <section className="panel login-panel"><span className="tag">STUDENT LOGIN</span><h2>Welcome, student</h2><p>Enter any student name to start the mock examination.</p><form className="form-card" onSubmit={e=>{e.preventDefault();setLogged(true);nav("/exam/dashboard")}}><label>Student name<input required value={name} onChange={e=>setName(e.target.value)} placeholder="Enter your name"/></label><label>Password<input required type="password" placeholder="Any password"/></label><button className="btn">Login to Portal</button></form><small className="muted">Demo login: any non-empty name and password.</small></section>}
+    function ExamProtected(){return <div className="exam-layout"><aside className="side-nav"><b>STUDENT PORTAL</b><Link to="/exam/dashboard">Dashboard</Link><Link to="/exam/dashboard/instructions">Instructions</Link><Link to="/exam/dashboard/subjects">Subjects</Link><Logout/></aside><div className="exam-content"><Routes><Route path="dashboard" element={<ExamDashboard/>}><Route index element={<ExamWelcome/>}/><Route path="instructions" element={<ExamInstructions/>}/><Route path="subjects" element={<Subjects/>}/><Route path="exam/:subject" element={<TakeExam/>}/><Route path="result" element={<ExamResult/>}/><Route path="*" element={<NotFound/>}/></Route></Routes></div></div>}
+    function Logout(){const {setLogged,setCompleted}=React.useContext(ExamContext);const nav=useNavigate();return <button className="logout" onClick={()=>{setLogged(false);setCompleted({});nav("/exam/login")}}>Log out ↗</button>}
+    function ExamDashboard(){return <div><span className="tag">DASHBOARD</span><h2>Student Dashboard</h2><Outlet/></div>}
+    function ExamWelcome(){return <div className="panel inner-panel"><h3>Welcome to your examination dashboard!</h3><p>Read the instructions before selecting a subject and starting your mock test.</p><Link className="btn" to="instructions">Read Instructions</Link></div>}
+    function ExamInstructions(){return <div className="panel inner-panel"><h3>Examination Instructions</h3><ol className="steps"><li>Choose one subject from the available list.</li><li>Each subject contains multiple-choice questions.</li><li>Select one answer for every question.</li><li>Submit your answers to calculate your score.</li><li>You can log out after viewing your result.</li></ol><Link className="btn" to="../subjects">Choose Subject</Link></div>}
+    function Subjects(){return <div className="panel inner-panel"><h3>Available Subjects</h3><p>Select a subject to begin your mock examination.</p><div className="subject-grid">{["JavaScript","HTML & CSS","React JS"].map(s=><div className="subject-card" key={s}><span>📘</span><b>{s}</b><Link className="btn secondary" to={"/exam/dashboard/exam/"+encodeURIComponent(s)}>Start Exam</Link></div>)}</div></div>}
+    const questions={
+      "JavaScript":[["Which keyword declares a block-scoped variable?",["var","let","define","dim"],1],["Which method converts JSON text to an object?",["JSON.parse()","JSON.stringify()","JSON.object()","parse.JSON()"],0],["Which symbol is used for strict equality?",["=","==","===","!="],2]],
+      "HTML & CSS":[["What does HTML stand for?",["Hyper Text Markup Language","High Text Machine Language","Home Tool Markup Language","Hyperlinks Text Mode"],0],["Which CSS property changes text colour?",["font-style","color","background","text-size"],1],["Which tag creates a hyperlink?",["<link>","<a>","<href>","<url>"],1]],
+      "React JS":[["Which hook is used to manage state?",["useEffect","useState","useRef","useMemo"],1],["What is JSX?",["A database","A CSS framework","A JavaScript syntax extension","A browser"],2],["Which component is used for navigation in React Router?",["Link","AnchorPage","NavigateTo","RouterLinker"],0]]
+    };
+    function TakeExam(){const {subject}=useParams();const name=decodeURIComponent(subject);const {setCompleted}=React.useContext(ExamContext);const nav=useNavigate();const qs=questions[name];const [answers,setAnswers]=React.useState({});if(!qs)return <NotFound/>;return <div className="panel inner-panel"><span className="tag">MOCK EXAMINATION</span><h2>{name}</h2><p>Choose the correct answer for each question.</p>{qs.map((q,i)=><div className="question" key={i}><b>{i+1}. {q[0]}</b>{q[1].map((a,j)=><label className="option" key={j}><input type="radio" name={"q"+i} checked={answers[i]===j} onChange={()=>setAnswers(x=>({...x,[i]:j}))}/>{a}</label>)}</div>)}<button className="btn" disabled={Object.keys(answers).length!==qs.length} onClick={()=>{const score=qs.reduce((s,q,i)=>s+(answers[i]===q[2]?1:0),0);setCompleted(x=>({...x,[name]:{score,total:qs.length}}));nav("/exam/dashboard/result")}}>Submit Exam</button></div>}
+    function ExamResult(){const {completed}=React.useContext(ExamContext);const entries=Object.entries(completed);return <div className="panel inner-panel"><span className="tag">RESULT</span><h2>Examination Result</h2>{entries.length?entries.map(([s,r])=><div className="result-row" key={s}><b>{s}</b><strong>{r.score} / {r.total}</strong></div>):<p>No exam has been submitted yet.</p>}<Link className="btn" to="../subjects">Take Another Exam</Link></div>}
+
+    function Tasks(){const [logged,setLogged]=React.useState(false);const [items,setItems]=React.useState([{id:1,title:"Read React Router notes",details:"Revise Routes and Links.",done:false},{id:2,title:"Complete lab assignment",details:"Finish the routing exercises.",done:true}]);const add=t=>setItems(x=>[...x,{id:Date.now(),title:t,details:"Added task",done:false}]);return <TaskContext.Provider value={{logged,setLogged,items,setItems,add}}><SectionHead tag="PROJECT 04" title="Task Manager with Routing" desc="A task management application with a protected dashboard, task list, add task, task details and completed tasks."/><Routes><Route path="login" element={<TaskLogin/>}/><Route path="*" element={logged?<TaskProtected/>:<Navigate to="/tasks/login" replace/>}/></Routes></TaskContext.Provider>}
+    const TaskContext=React.createContext(null);
+    function TaskLogin(){const {setLogged}=React.useContext(TaskContext);const nav=useNavigate();return <section className="panel login-panel"><span className="tag">TASK MANAGER</span><h2>Sign in to continue</h2><p>This is a mock login for the protected dashboard.</p><button className="btn" onClick={()=>{setLogged(true);nav("/tasks/dashboard")}}>Enter Demo Dashboard</button></section>}
+    function TaskProtected(){return <div className="task-layout"><aside className="side-nav"><b>MY WORKSPACE</b><Link to="/tasks/dashboard">Dashboard</Link><Link to="/tasks/list">Tasks</Link><Link to="/tasks/add">Add Task</Link><Link to="/tasks/completed">Completed Tasks</Link><TaskLogout/></aside><div className="task-content"><Routes><Route path="dashboard" element={<TaskDashboard/>}/><Route path="list" element={<TaskList/>}/><Route path="add" element={<AddTask/>}/><Route path="details/:taskId" element={<TaskDetails/>}/><Route path="completed" element={<CompletedTasks/>}/><Route path="*" element={<Navigate to="/tasks/dashboard" replace/>}/></Routes></div></div>}
+    function TaskLogout(){const {setLogged}=React.useContext(TaskContext);const nav=useNavigate();return <button className="logout" onClick={()=>{setLogged(false);nav("/tasks/login")}}>Log out ↗</button>}
+    function TaskDashboard(){const {items}=React.useContext(TaskContext);return <div><span className="tag">OVERVIEW</span><h2>My Dashboard</h2><div className="stats"><div><b>{items.length}</b><span>Total tasks</span></div><div><b>{items.filter(x=>x.done).length}</b><span>Completed</span></div><div><b>{items.filter(x=>!x.done).length}</b><span>Pending</span></div></div><div className="panel inner-panel"><h3>Welcome back!</h3><p>Keep your work organised. View your tasks, add a new task or check your completed work.</p><Link className="btn" to="/tasks/list">View My Tasks</Link></div></div>}
+    function TaskList(){const {items,setItems}=React.useContext(TaskContext);return <div><span className="tag">YOUR WORK</span><h2>All Tasks</h2><div className="task-list">{items.map(t=><div className="task-row" key={t.id}><input type="checkbox" checked={t.done} onChange={()=>setItems(x=>x.map(y=>y.id===t.id?{...y,done:!y.done}:y))}/><Link to={"/tasks/details/"+t.id} className={t.done?"done":""}>{t.title}</Link><span className={t.done?"status complete":"status"}>{t.done?"Completed":"Pending"}</span></div>)}</div><Link className="btn" to="/tasks/add">+ Add New Task</Link></div>}
+    function AddTask(){const {add}=React.useContext(TaskContext);const nav=useNavigate();const [title,setTitle]=React.useState("");return <section className="panel inner-panel"><span className="tag">NEW TASK</span><h2>Add Task</h2><form className="form-card" onSubmit={e=>{e.preventDefault();add(title);nav("/tasks/list")}}><label>Task title<input required value={title} onChange={e=>setTitle(e.target.value)} placeholder="What needs to be done?"/></label><button className="btn">Save Task</button></form></section>}
+    function TaskDetails(){const {taskId}=useParams();const {items,setItems}=React.useContext(TaskContext);const t=items.find(x=>String(x.id)===taskId);if(!t)return <NotFound/>;return <section className="panel inner-panel"><span className="tag">TASK DETAILS</span><h2>{t.title}</h2><p>{t.details}</p><p>Status: <b>{t.done?"Completed":"Pending"}</b></p><button className="btn" onClick={()=>setItems(x=>x.map(y=>y.id===t.id?{...y,done:!y.done}:y))}>{t.done?"Mark Pending":"Mark Completed"}</button><p><Link to="/tasks/list">← Back to Tasks</Link></p></section>}
+    function CompletedTasks(){const {items}=React.useContext(TaskContext);const done=items.filter(x=>x.done);return <div><span className="tag">FINISHED</span><h2>Completed Tasks</h2>{done.length?<div className="task-list">{done.map(t=><div className="task-row" key={t.id}>✓ <Link to={"/tasks/details/"+t.id}>{t.title}</Link><span className="status complete">Completed</span></div>)}</div>:<p>No completed tasks yet.</p>}</div>}
+
+    function App(){return <BrowserRouter basename="/BCA-Frontend-Assignment/Assignment%207"><Shell/></BrowserRouter>}
+    ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+  </script>
+</body>
+</html>
